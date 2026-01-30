@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عاداتي - متابعة التخلص من العادات السيئة</title>
+    
+    <!-- مكتبات CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --success: #4cc9f0;
+            --dark: #212529;
+            --light: #f8f9fa;
+            --accent: #7209b7;
+            --danger: #f72585;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: var(--light);
+            min-height: 100vh;
+            direction: rtl;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--success) !important;
+            text-shadow: 0 0 10px rgba(76, 201, 240, 0.5);
+        }
+        
+        .hero-section {
+            padding: 80px 0 40px;
+            text-align: center;
+        }
+        
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #4cc9f0, #4361ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: #b8c1ec;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+        
+        .section-title {
+            color: var(--success);
+            font-weight: 700;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(76, 201, 240, 0.3);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 100px;
+            height: 2px;
+            background: var(--success);
+        }
+        
+        .timer-card {
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .timer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .habit-name {
+            color: var(--success);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .time-unit {
+            text-align: center;
+            padding: 15px 5px;
+        }
+        
+        .time-value {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 0 10px rgba(76, 201, 240, 0.7);
+            line-height: 1;
+        }
+        
+        .time-label {
+            font-size: 1rem;
+            color: #b8c1ec;
+            margin-top: 5px;
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(67, 97, 238, 0.4);
+            color: white;
+        }
+        
+        .btn-success-custom {
+            background: linear-gradient(45deg, #4cc9f0, #4895ef);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-success-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(76, 201, 240, 0.4);
+            color: white;
+        }
+        
+        .btn-danger-custom {
+            background: linear-gradient(45deg, #f72585, #b5179e);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-danger-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(247, 37, 133, 0.4);
+            color: white;
+        }
+        
+        .user-section {
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+        }
+        
+        .user-info {
+            font-size: 1.2rem;
+            color: var(--success);
+            font-weight: 600;
+        }
+        
+        .user-id {
+            background: rgba(67, 97, 238, 0.2);
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: #b8c1ec;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #b8c1ec;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            opacity: 0.7;
+        }
+        
+        .form-control-custom {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 10px;
+            padding: 12px 15px;
+        }
+        
+        .form-control-custom:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--success);
+            box-shadow: 0 0 0 0.25rem rgba(76, 201, 240, 0.25);
+            color: white;
+        }
+        
+        .modal-content {
+            background: rgba(33, 37, 41, 0.95);
+            backdrop-filter: blur(10px);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .close-btn {
+            color: white;
+            opacity: 0.8;
+        }
+        
+        .badge-habit {
+            background: rgba(76, 201, 240, 0.2);
+            color: var(--success);
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+        }
+        
+        .achievement-badge {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            background: var(--danger);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            z-index: 1;
+        }
+        
+        .timer-container {
+            position: relative;
+        }
+        
+        .stats-card {
+            padding: 20px;
+            text-align: center;
+            border-radius: 15px;
+            background: rgba(67, 97, 238, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--success);
+            margin-bottom: 10px;
+        }
+        
+        .stats-label {
+            color: #b8c1ec;
+            font-size: 1rem;
+        }
+        
+        footer {
+            margin-top: 60px;
+            padding: 30px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b8c1ec;
+            text-align: center;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(76, 201, 240, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(76, 201, 240, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(76, 201, 240, 0); }
+        }
+        
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+        
+        /* تأثيرات دخول */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg glass-card fixed-top" style="padding: 15px 5%;">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-heartbeat me-2"></i>عاداتي
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon text-light"><i class="fas fa-bars"></i></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" id="navHome">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="navNew">إضافة عداد جديد</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="navUser">حسابي</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي -->
+    <div class="container-fluid" style="padding-top: 100px;">
+        <div class="container">
+            <!-- قسم الترحيب -->
+            <div class="hero-section" id="welcomeSection">
+                <h1 class="hero-title animate__animated animate__fadeInDown">حارب عاداتك السيئة مع "عاداتي"</h1>
+                <p class="hero-subtitle animate__animated animate__fadeInUp">
+                    موقع متكامل يساعدك على التخلص من العادات السيئة بطريقة خاصة بك. أنشئ عدادات متعددة، تتبع تقدمك، واحتفظ بخصوصيتك الكاملة. البيانات تخزن على جهازك فقط!
+                </p>
+                
+                <div class="row justify-content-center mt-4">
+                    <div class="col-md-8">
+                        <div class="user-section glass-card animate__animated animate__fadeIn">
+                            <div class="row align-items-center">
+                                <div class="col-md-8">
+                                    <h4 class="mb-3"><i class="fas fa-user-circle me-2"></i>مرحباً في حسابك الخاص</h4>
+                                    <p class="user-info" id="userWelcome">يرجى إنشاء حساب أو استخدام حساب موجود</p>
+                                    <div class="user-id mt-2" id="userIdDisplay">لم يتم إنشاء حساب بعد</div>
+                                </div>
+                                <div class="col-md-4 text-start">
+                                    <button class="btn btn-primary-custom w-100" id="setupUserBtn">
+                                        <i class="fas fa-user-cog me-2"></i>إدارة الحساب
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- إحصائيات المستخدم -->
+            <div class="row mt-5" id="statsSection" style="display: none;">
+                <div class="col-md-3">
+                    <div class="stats-card glass-card">
+                        <div class="stats-number" id="totalTimers">0</div>
+                        <div class="stats-label">عداد نشط</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-card glass-card">
+                        <div class="stats-number" id="totalDays">0</div>
+                        <div class="stats-label">يوم إجمالي</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-card glass-card">
+                        <div class="stats-number" id="successRate">0%</div>
+                        <div class="stats-label">معدل النجاح</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stats-card glass-card">
+                        <div class="stats-number" id="longestHabit">0</div>
+                        <div class="stats-label">أطول مدة (يوم)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم العدادات -->
+            <div class="row mt-5" id="timersSection" style="display: none;">
+                <div class="col-12">
+                    <h3 class="section-title"><i class="fas fa-clock me-2"></i>عداداتي النشطة</h3>
+                </div>
+                
+                <div class="col-12" id="timersContainer">
+                    <!-- سيتم إضافة العدادات هنا ديناميكياً -->
+                </div>
+                
+                <div class="col-12 text-center mt-4">
+                    <button class="btn btn-success-custom pulse" id="addTimerBtn">
+                        <i class="fas fa-plus-circle me-2"></i>إضافة عداد جديد
+                    </button>
+                </div>
+            </div>
+
+            <!-- حالة عدم وجود عدادات -->
+            <div class="row mt-5" id="emptyState">
+                <div class="col-12">
+                    <div class="empty-state glass-card">
+                        <i class="fas fa-heart-broken"></i>
+                        <h3 class="mb-3">لا توجد عدادات نشطة</h3>
+                        <p class="mb-4">ابدأ رحلتك للتخلص من العادات السيئة بأنشئ أول عداد لك</p>
+                        <button class="btn btn-success-custom" id="firstTimerBtn">
+                            <i class="fas fa-rocket me-2"></i>إنشاء أول عداد
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الفوتر -->
+    <footer class="container-fluid mt-5">
+        <div class="container">
+            <p>© 2023 عاداتي. جميع الحقوق محفوظة.</p>
+            <p class="mt-2" style="font-size: 0.9rem; color: #8a94b3;">
+                <i class="fas fa-lock me-1"></i>بياناتك محفوظة على جهازك فقط ولا نشاركها مع أي طرف ثالث
+            </p>
+        </div>
+    </footer>
+
+    <!-- نافذة إنشاء حساب -->
+    <div class="modal fade" id="userModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-card">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title"><i class="fas fa-user-cog me-2"></i>إدارة الحساب</h5>
+                    <button type="button" class="btn close-btn" data-bs-dismiss="modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-4">
+                        <h6 class="mb-3">حسابك الحالي:</h6>
+                        <div class="user-id" id="currentUserId">لم يتم إنشاء حساب بعد</div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label">اسم المستخدم (اختياري)</label>
+                        <input type="text" class="form-control form-control-custom" id="userName" placeholder="أدخل اسمك">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label">إنشاء حساب جديد</label>
+                        <p class="text-muted small mb-3">سيتم إنشاء معرف فريد لحسابك. احفظه للدخول لاحقاً.</p>
+                        <button class="btn btn-primary-custom w-100" id="createUserBtn">
+                            <i class="fas fa-user-plus me-2"></i>إنشاء حساب جديد
+                        </button>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">الدخول بحساب موجود</label>
+                        <input type="text" class="form-control form-control-custom mb-3" id="existingUserId" placeholder="أدخل معرف حسابك">
+                        <button class="btn btn-success-custom w-100" id="loginUserBtn">
+                            <i class="fas fa-sign-in-alt me-2"></i>الدخول إلى الحساب
+                        </button>
+                    </div>
+                    
+                    <div class="mt-4 pt-3 border-top border-secondary">
+                        <button class="btn btn-danger-custom w-100" id="clearDataBtn">
+                            <i class="fas fa-trash-alt me-2"></i>حذف جميع البيانات
+                        </button>
+                        <p class="text-muted small mt-2">تحذير: سيتم حذف جميع العدادات والبيانات بشكل نهائي</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة عداد جديد -->
+    <div class="modal fade" id="timerModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-card">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title"><i class="fas fa-plus-circle me-2"></i>إضافة عداد جديد</h5>
+                    <button type="button" class="btn close-btn" data-bs-dismiss="modal">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">اسم العادة السيئة</label>
+                        <input type="text" class="form-control form-control-custom" id="habitName" placeholder="مثل: التدخين، التسويف، الأكل غير الصحي...">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">نوع العادة</label>
+                        <select class="form-control form-control-custom" id="habitType">
+                            <option value="smoking">تدخين</option>
+                            <option value="procrastination">تسويف</option>
+                            <option value="social_media">إفراط في وسائل التواصل</option>
+                            <option value="eating">أكل غير صحي</option>
+                            <option value="anger">غضب</option>
+                            <option value="sleep">نوم متأخر</option>
+                            <option value="gaming">ألعاب إلكترونية مفرطة</option>
+                            <option value="other">عادة أخرى</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">تاريخ البدء</label>
+                        <input type="datetime-local" class="form-control form-control-custom" id="startDateTime">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label">ملاحظات (اختياري)</label>
+                        <textarea class="form-control form-control-custom" id="habitNotes" rows="3" placeholder="أكتب أي ملاحظات أو دوافع تساعدك على الاستمرار..."></textarea>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button class="btn btn-success-custom" id="saveTimerBtn">
+                            <i class="fas fa-save me-2"></i>حفظ وبدء العد
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- مكتبات JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment-with-locales.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script>
+        // تهيئة moment باللغة العربية
+        moment.locale('ar');
+        
+        // متغيرات التطبيق
+        let currentUser = null;
+        let userTimers = [];
+        let updateInterval = null;
+        
+        // فئات العادات
+        const habitCategories = {
+            smoking: { name: "تدخين", icon: "fas fa-smoking", color: "#dc3545" },
+            procrastination: { name: "تسويف", icon: "fas fa-clock", color: "#ffc107" },
+            social_media: { name: "وسائل تواصل", icon: "fas fa-thumbs-up", color: "#4267B2" },
+            eating: { name: "أكل غير صحي", icon: "fas fa-utensils", color: "#20c997" },
+            anger: { name: "غضب", icon: "fas fa-angry", color: "#fd7e14" },
+            sleep: { name: "نوم متأخر", icon: "fas fa-moon", color: "#6f42c1" },
+            gaming: { name: "ألعاب إلكترونية", icon: "fas fa-gamepad", color: "#0dcaf0" },
+            other: { name: "عادة أخرى", icon: "fas fa-times-circle", color: "#6c757d" }
+        };
+        
+        // تهيئة التطبيق عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            initApp();
+            setupEventListeners();
+        });
+        
+        // تهيئة التطبيق
+        function initApp() {
+            // محاولة تحميل بيانات المستخدم من localStorage
+            loadUserData();
+            
+            // تعيين التاريخ الحالي كقيمة افتراضية
+            const now = new Date();
+            const formattedDate = now.toISOString().slice(0, 16);
+            document.getElementById('startDateTime').value = formattedDate;
+            
+            // بدء تحديث العدادات كل ثانية
+            updateInterval = setInterval(updateAllTimers, 1000);
+        }
+        
+        // إعداد مستمعي الأحداث
+        function setupEventListeners() {
+            // أزرار التنقل
+            document.getElementById('navHome').addEventListener('click', showHome);
+            document.getElementById('navNew').addEventListener('click', showNewTimerModal);
+            document.getElementById('navUser').addEventListener('click', showUserModal);
+            
+            // أزرار الحساب
+            document.getElementById('setupUserBtn').addEventListener('click', showUserModal);
+            document.getElementById('createUserBtn').addEventListener('click', createNewUser);
+            document.getElementById('loginUserBtn').addEventListener('click', loginUser);
+            document.getElementById('clearDataBtn').addEventListener('click', clearAllData);
+            
+            // أزرار العدادات
+            document.getElementById('addTimerBtn').addEventListener('click', showNewTimerModal);
+            document.getElementById('firstTimerBtn').addEventListener('click', showNewTimerModal);
+            document.getElementById('saveTimerBtn').addEventListener('click', saveNewTimer);
+            
+            // معالجة إغلاق المودال
+            const userModal = document.getElementById('userModal');
+            userModal.addEventListener('hidden.bs.modal', function() {
+                if (currentUser) {
+                    loadUserTimers();
+                }
+            });
+        }
+        
+        // تحميل بيانات المستخدم
+        function loadUserData() {
+            const savedUser = localStorage.getItem('habits_user');
+            
+            if (savedUser) {
+                try {
+                    currentUser = JSON.parse(savedUser);
+                    showUserWelcome();
+                    loadUserTimers();
+                } catch (e) {
+                    console.error('خطأ في تحميل بيانات المستخدم:', e);
+                    currentUser = null;
+                }
+            } else {
+                showUserWelcome();
+            }
+        }
+        
+        // تحميل عدادات المستخدم
+        function loadUserTimers() {
+            if (!currentUser) {
+                showEmptyState();
+                return;
+            }
+            
+            const savedTimers = localStorage.getItem(`habits_timers_${currentUser.id}`);
+            
+            if (savedTimers) {
+                try {
+                    userTimers = JSON.parse(savedTimers);
+                    displayUserTimers();
+                    updateStats();
+                } catch (e) {
+                    console.error('خطأ في تحميل العدادات:', e);
+                    userTimers = [];
+                    showEmptyState();
+                }
+            } else {
+                userTimers = [];
+                showEmptyState();
+            }
+        }
+        
+        // حفظ بيانات المستخدم
+        function saveUserData() {
+            if (currentUser) {
+                localStorage.setItem('habits_user', JSON.stringify(currentUser));
+                showUserWelcome();
+            }
+        }
+        
+        // حفظ عدادات المستخدم
+        function saveUserTimers() {
+            if (currentUser) {
+                localStorage.setItem(`habits_timers_${currentUser.id}`, JSON.stringify(userTimers));
+            }
+        }
+        
+        // إنشاء مستخدم جديد
+        function createNewUser() {
+            // توليد معرف فريد للمستخدم
+            const userId = 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+            const userName = document.getElementById('userName').value.trim() || `مستخدم_${Math.floor(Math.random() * 1000)}`;
+            
+            currentUser = {
+                id: userId,
+                name: userName,
+                created: new Date().toISOString(),
+                lastLogin: new Date().toISOString()
+            };
+            
+            saveUserData();
+            
+            // إغلاق النافذة
+            const userModal = bootstrap.Modal.getInstance(document.getElementById('userModal'));
+            userModal.hide();
+            
+            // عرض رسالة نجاح
+            Swal.fire({
+                icon: 'success',
+                title: 'تم إنشاء الحساب!',
+                text: `معرف حسابك: ${userId}`,
+                confirmButtonText: 'حفظ المعرف',
+                footer: '<strong>احفظ هذا المعرف للدخول لاحقاً</strong>'
+            });
+        }
+        
+        // تسجيل دخول مستخدم موجود
+        function loginUser() {
+            const userId = document.getElementById('existingUserId').value.trim();
+            
+            if (!userId) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'خطأ',
+                    text: 'يرجى إدخال معرف الحساب'
+                });
+                return;
+            }
+            
+            // التحقق من وجود بيانات هذا المستخدم
+            const savedTimers = localStorage.getItem(`habits_timers_${userId}`);
+            
+            if (savedTimers) {
+                // محاولة تحميل بيانات المستخدم
+                const savedUser = localStorage.getItem('habits_user');
+                if (savedUser) {
+                    try {
+                        const userData = JSON.parse(savedUser);
+                        if (userData.id === userId) {
+                            currentUser = userData;
+                        } else {
+                            // إنشاء كائن مستخدم مؤقت
+                            currentUser = {
+                                id: userId,
+                                name: `مستخدم_${userId.substring(5, 10)}`,
+                                created: new Date().toISOString(),
+                                lastLogin: new Date().toISOString()
+                            };
+                        }
+                    } catch (e) {
+                        // إنشاء كائن مستخدم مؤقت
+                        currentUser = {
+                            id: userId,
+                            name: `مستخدم_${userId.substring(5, 10)}`,
+                            created: new Date().toISOString(),
+                            lastLogin: new Date().toISOString()
+                        };
+                    }
+                } else {
+                    // إنشاء كائن مستخدم مؤقت
+                    currentUser = {
+                        id: userId,
+                        name: `مستخدم_${userId.substring(5, 10)}`,
+                        created: new Date().toISOString(),
+                        lastLogin: new Date().toISOString()
+                    };
+                }
+                
+                currentUser.lastLogin = new Date().toISOString();
+                saveUserData();
+                
+                // إغلاق النافذة
+                const userModal = bootstrap.Modal.getInstance(document.getElementById('userModal'));
+                userModal.hide();
+                
+                Swal.fire({
+                    icon: 'success',
+                    title: 'تم الدخول!',
+                    text: `مرحباً بعودتك ${currentUser.name}`
+                });
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'غير موجود',
+                    text: 'لم يتم العثور على حساب بهذا المعرف'
+                });
+            }
+        }
+        
+        // عرض ترحيب المستخدم
+        function showUserWelcome() {
+            const userWelcome = document.getElementById('userWelcome');
+            const userIdDisplay = document.getElementById('userIdDisplay');
+            const currentUserId = document.getElementById('currentUserId');
+            
+            if (currentUser) {
+                userWelcome.textContent = `مرحباً ${currentUser.name}!`;
+                userIdDisplay.textContent = `معرف حسابك: ${currentUser.id}`;
+                currentUserId.textContent = currentUser.id;
+                
+                // إظهار أقسام التطبيق
+                document.getElementById('statsSection').style.display = 'flex';
+                document.getElementById('timersSection').style.display = 'block';
+                document.getElementById('emptyState').style.display = 'none';
+            } else {
+                userWelcome.textContent = 'يرجى إنشاء حساب أو استخدام حساب موجود';
+                userIdDisplay.textContent = 'لم يتم إنشاء حساب بعد';
+                currentUserId.textContent = 'لم يتم إنشاء حساب بعد';
+                
+                // إخفاء أقسام التطبيق
+                document.getElementById('statsSection').style.display = 'none';
+                document.getElementById('timersSection').style.display = 'none';
+                document.getElementById('emptyState').style.display = 'block';
+            }
+        }
+        
+        // عرض حالة فارغة
+        function showEmptyState() {
+            if (!currentUser || userTimers.length === 0) {
+                document.getElementById('statsSection').style.display = 'none';
+                document.getElementById('timersSection').style.display = 'none';
+                document.getElementById('emptyState').style.display = 'block';
+            }
+        }
+        
+        // عرض الصفحة الرئيسية
+        function showHome() {
+            if (currentUser) {
+                loadUserTimers();
+            }
+        }
+        
+        // عرض نافذة المستخدم
+        function showUserModal() {
+            const userModal = new bootstrap.Modal(document.getElementById('userModal'));
+            userModal.show();
+        }
+        
+        // عرض نافذة عداد جديد
+        function showNewTimerModal() {
+            if (!currentUser) {
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'تحتاج إلى حساب',
+                    text: 'يرجى إنشاء حساب أولاً قبل إضافة عداد جديد',
+                    confirmButtonText: 'إنشاء حساب'
+                }).then(() => {
+                    showUserModal();
+                });
+                return;
+            }
+            
+            const timerModal = new bootstrap.Modal(document.getElementById('timerModal'));
+            timerModal.show();
+        }
+        
+        // حفظ عداد جديد
+        function saveNewTimer() {
+            const habitName = document.getElementById('habitName').value.trim();
+            const habitType = document.getElementById('habitType').value;
+            const startDateTime = document.getElementById('startDateTime').value;
+            const habitNotes = document.getElementById('habitNotes').value.trim();
+            
+            if (!habitName) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'خطأ',
+                    text: 'يرجى إدخال اسم العادة'
+                });
+                return;
+            }
+            
+            if (!startDateTime) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'خطأ',
+                    text: 'يرجى تحديد تاريخ البدء'
+                });
+                return;
+            }
+            
+            // إنشاء كائن العداد الجديد
+            const newTimer = {
+                id: 'timer_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                habitName: habitName,
+                habitType: habitType,
+                startDate: new Date(startDateTime).toISOString(),
+                notes: habitNotes,
+                created: new Date().toISOString(),
+                active: true
+            };
+            
+            // إضافة العداد إلى قائمة العدادات
+            userTimers.push(newTimer);
+            saveUserTimers();
+            
+            // إغلاق النافذة وإعادة تعيين الحقول
+            const timerModal = bootstrap.Modal.getInstance(document.getElementById('timerModal'));
+            timerModal.hide();
+            
+            document.getElementById('habitName').value = '';
+            document.getElementById('habitNotes').value = '';
+            
+            // عرض رسالة نجاح
+            Swal.fire({
+                icon: 'success',
+                title: 'تم إضافة العداد!',
+                text: `تم بدء حساب الوقت للتخلص من ${habitName}`
+            });
+            
+            // تحديث العرض
+            displayUserTimers();
+            updateStats();
+        }
+        
+        // عرض عدادات المستخدم
+        function displayUserTimers() {
+            const timersContainer = document.getElementById('timersContainer');
+            
+            if (!currentUser || userTimers.length === 0) {
+                showEmptyState();
+                return;
+            }
+            
+            // فرز العدادات حسب تاريخ الإنشاء (الأحدث أولاً)
+            userTimers.sort((a, b) => new Date(b.created) - new Date(a.created));
+            
+            let html = '<div class="row">';
+            
+            userTimers.forEach((timer, index) => {
+                const category = habitCategories[timer.habitType] || habitCategories.other;
+                const startDate = new Date(timer.startDate);
+                const now = new Date();
+                const diffTime = Math.abs(now - startDate);
+                
+                // حساب الوقت المنقضي
+                const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+                const diffHours = Math.floor((diffTime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const diffMinutes = Math.floor((diffTime % (1000 * 60 * 60)) / (1000 * 60));
+                const diffSeconds = Math.floor((diffTime % (1000 * 60)) / 1000);
+                
+                // حساب الأشهر والسنين
+                let years = now.getFullYear() - startDate.getFullYear();
+                let months = now.getMonth() - startDate.getMonth();
+                
+                if (months < 0) {
+                    years--;
+                    months += 12;
+                }
+                
+                if (now.getDate() < startDate.getDate()) {
+                    months--;
+                    if (months < 0) {
+                        years--;
+                        months += 12;
+                    }
+                }
+                
+                html += `
+                <div class="col-lg-6 col-xl-4 mb-4 fade-in">
+                    <div class="timer-card glass-card">
+                        <div class="timer-container">
+                            ${diffDays >= 30 ? '<span class="achievement-badge"><i class="fas fa-trophy"></i></span>' : ''}
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <h4 class="habit-name">${timer.habitName}</h4>
+                                    <span class="badge-habit">
+                                        <i class="${category.icon} me-1"></i>${category.name}
+                                    </span>
+                                </div>
+                                <button class="btn btn-sm btn-danger-custom" onclick="deleteTimer('${timer.id}')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="row text-center">
+                                <div class="col-4 time-unit">
+                                    <div class="time-value" id="years-${timer.id}">${years}</div>
+                                    <div class="time-label">سنوات</div>
+                                </div>
+                                <div class="col-4 time-unit">
+                                    <div class="time-value" id="months-${timer.id}">${months}</div>
+                                    <div class="time-label">أشهر</div>
+                                </div>
+                                <div class="col-4 time-unit">
+                                    <div class="time-value" id="days-${timer.id}">${diffDays % 30}</div>
+                                    <div class="time-label">أيام</div>
+                                </div>
+                                <div class="col-4 time-unit">
+                                    <div class="time-value" id="hours-${timer.id}">${diffHours}</div>
+                                    <div class="time-label">ساعات</div>
+                                </div>
+                                <div class="col-4 time-unit">
+                                    <div class="time-value" id="minutes-${timer.id}">${diffMinutes}</div>
+                                    <div class="time-label">دقائق</div>
+                                </div>
+                                <div class="col-4 time-unit">
+                                    <div class="time-value" id="seconds-${timer.id}">${diffSeconds}</div>
+                                    <div class="time-label">ثواني</div>
+                                </div>
+                            </div>
+                            
+                            ${timer.notes ? `<div class="mt-3 p-2" style="background: rgba(255,255,255,0.05); border-radius: 10px; font-size: 0.9rem;">
+                                <i class="fas fa-sticky-note me-1"></i>${timer.notes}
+                            </div>` : ''}
+                            
+                            <div class="mt-3 text-muted" style="font-size: 0.85rem;">
+                                <i class="fas fa-calendar me-1"></i>بدأ منذ: ${moment(startDate).format('YYYY/MM/DD HH:mm')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                `;
+            });
+            
+            html += '</div>';
+            timersContainer.innerHTML = html;
+            
+            // إظهار الأقسام
+            document.getElementById('statsSection').style.display = 'flex';
+            document.getElementById('timersSection').style.display = 'block';
+            document.getElementById('emptyState').style.display = 'none';
+        }
+        
+        // تحديث جميع العدادات
+        function updateAllTimers() {
+            if (!currentUser || userTimers.length === 0) return;
+            
+            const now = new Date();
+            
+            userTimers.forEach(timer => {
+                if (!timer.active) return;
+                
+                const startDate = new Date(timer.startDate);
+                const diffTime = Math.abs(now - startDate);
+                
+                // حساب الوقت المنقضي
+                const diffSeconds = Math.floor(diffTime / 1000);
+                const diffMinutes = Math.floor(diffSeconds / 60);
+                const diffHours = Math.floor(diffMinutes / 60);
+                const diffDays = Math.floor(diffHours / 24);
+                
+                // حساب الأشهر والسنين
+                let years = now.getFullYear() - startDate.getFullYear();
+                let months = now.getMonth() - startDate.getMonth();
+                
+                if (months < 0) {
+                    years--;
+                    months += 12;
+                }
+                
+                if (now.getDate() < startDate.getDate()) {
+                    months--;
+                    if (months < 0) {
+                        years--;
+                        months += 12;
+                    }
+                }
+                
+                // تحديث عناصر DOM
+                const yearsEl = document.getElementById(`years-${timer.id}`);
+                const monthsEl = document.getElementById(`months-${timer.id}`);
+                const daysEl = document.getElementById(`days-${timer.id}`);
+                const hoursEl = document.getElementById(`hours-${timer.id}`);
+                const minutesEl = document.getElementById(`minutes-${timer.id}`);
+                const secondsEl = document.getElementById(`seconds-${timer.id}`);
+                
+                if (yearsEl) yearsEl.textContent = years;
+                if (monthsEl) monthsEl.textContent = months;
+                if (daysEl) daysEl.textContent = diffDays % 30;
+                if (hoursEl) hoursEl.textContent = diffHours % 24;
+                if (minutesEl) minutesEl.textContent = diffMinutes % 60;
+                if (secondsEl) secondsEl.textContent = diffSeconds % 60;
+            });
+            
+            updateStats();
+        }
+        
+        // تحديث الإحصائيات
+        function updateStats() {
+            if (!currentUser || userTimers.length === 0) return;
+            
+            const now = new Date();
+            let totalDays = 0;
+            let longestHabit = 0;
+            
+            userTimers.forEach(timer => {
+                const startDate = new Date(timer.startDate);
+                const diffTime = Math.abs(now - startDate);
+                const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+                
+                totalDays += diffDays;
+                
+                if (diffDays > longestHabit) {
+                    longestHabit = diffDays;
+                }
+            });
+            
+            // تحديث عناصر الإحصائيات
+            document.getElementById('totalTimers').textContent = userTimers.length;
+            document.getElementById('totalDays').textContent = totalDays;
+            document.getElementById('longestHabit').textContent = longestHabit;
+            
+            // حساب معدل النجاح (نسبة الأيام التي مضت منذ بدء أول عداد)
+            if (userTimers.length > 0) {
+                const firstTimer = userTimers.reduce((oldest, current) => {
+                    return new Date(oldest.startDate) < new Date(current.startDate) ? oldest : current;
+                });
+                
+                const firstStartDate = new Date(firstTimer.startDate);
+                const totalPossibleDays = Math.floor(Math.abs(now - firstStartDate) / (1000 * 60 * 60 * 24));
+                
+                if (totalPossibleDays > 0) {
+                    const successRate = Math.min(100, Math.round((totalDays / (userTimers.length * totalPossibleDays)) * 100));
+                    document.getElementById('successRate').textContent = `${successRate}%`;
+                }
+            }
+        }
+        
+        // حذف عداد
+        function deleteTimer(timerId) {
+            Swal.fire({
+                title: 'هل أنت متأكد؟',
+                text: 'سيتم حذف العداد وجميع بياناته',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'نعم، احذفه',
+                cancelButtonText: 'إلغاء',
+                confirmButtonColor: '#f72585'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    userTimers = userTimers.filter(timer => timer.id !== timerId);
+                    saveUserTimers();
+                    displayUserTimers();
+                    updateStats();
+                    
+                    Swal.fire(
+                        'تم الحذف!',
+                        'تم حذف العداد بنجاح.',
+                        'success'
+                    );
+                }
+            });
+        }
+        
+        // حذف جميع البيانات
+        function clearAllData() {
+            Swal.fire({
+                title: 'تحذير شديد!',
+                text: 'سيتم حذف جميع العدادات وبيانات الحساب بشكل نهائي ولا يمكن استرجاعها',
+                icon: 'error',
+                showCancelButton: true,
+                confirmButtonText: 'نعم، احذف الكل',
+                cancelButtonText: 'إلغاء',
+                confirmButtonColor: '#f72585',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // حذف بيانات المستخدم
+                    localStorage.removeItem('habits_user');
+                    
+                    if (currentUser) {
+                        localStorage.removeItem(`habits_timers_${currentUser.id}`);
+                    }
+                    
+                    // إعادة تعيين المتغيرات
+                    currentUser = null;
+                    userTimers = [];
+                    
+                    // إعادة تعيين العرض
+                    showUserWelcome();
+                    showEmptyState();
+                    
+                    // إغلاق النافذة
+                    const userModal = bootstrap.Modal.getInstance(document.getElementById('userModal'));
+                    userModal.hide();
+                    
+                    Swal.fire(
+                        'تم الحذف!',
+                        'تم حذف جميع البيانات بنجاح.',
+                        'success'
+                    );
+                }
+            });
+        }
+    </script>
+</body>
+</html>
